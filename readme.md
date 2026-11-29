@@ -26,8 +26,6 @@ cd docuquery-rag-api
 
 ### 1. Install Python dependencies
 
-Run these commands from the project directory. They use the virtual environment directly.
-
 ```powershell
 python -m venv venv
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -38,9 +36,6 @@ The setup script creates .env if absent and generates an API key without printin
 it. Existing database settings and a valid existing key are preserved.
 
 ### 2. Configure PostgreSQL
-
-Install PostgreSQL and the pgvector extension for your PostgreSQL version.
-Having the Python pgvector package alone does not install the database extension.
 
 For a **new database**, open pgAdmin's Query Tool on your PostgreSQL server's
 existing postgres database and execute the following outside a transaction:
@@ -228,33 +223,20 @@ transaction rollback, API-key checks, source handling, SSE framing, and model
 failure handling. They are component tests; a real database/model smoke test
 is still needed after configuring your machine.
 
-## Privacy and Git
+## Privacy and local use
 
-.env and local credentials belong on your machine. .env.example contains only
-placeholders and is safe to commit. The setup script never prints the API key.
+Keep the API key and database credentials in your local `.env`. For private
+source files stored inside the project, use `data/` or `private/`. Git ignores
+both directories.
 
-.gitignore excludes environment files, virtual environments, private keys,
-common personal document formats, local uploads/data/backups, database files,
-logs, and editor/assistant settings. Put private text or Markdown documents
-inside data/ or private/; ordinary source .txt/.md files remain trackable.
+Uploads store document text and filenames in PostgreSQL. Anyone with the API
+key can search the entire collection. Protect the database and its backups
+as you would the original documents.
 
-.gitignore excludes matching untracked files; it does not encrypt files, inspect
-their contents, or remove files already committed. Before a first commit,
-inspect git status --short and git diff --cached. Never put secrets in
-.gitignore itself or in source code.
-
-Database SQL echo is disabled and SQL parameters are hidden. Cross-origin browser
-access is disabled by default. Set CORS_ORIGINS to explicit trusted frontend
-origins only if needed. API docs are public, but data endpoints require the key.
-
-Local model inference reduces exposure to hosted AI providers; it does not
-guarantee confidentiality. The database stores document text, filenames can
-contain personal information, and anyone with the API key can access the shared
-collection. Protect the database, machine, API key, and backups.
-
-Bind to 127.0.0.1 for local use. Internet-facing deployment additionally needs
-HTTPS, rate limits, appropriate proxy limits, and user isolation.
-PDF parsing is bounded by document limits but is not a sandbox for hostile PDFs.
+Run the API on `127.0.0.1` for local use. The default configuration sends
+retrieved text to Ollama on the same machine. If you change `OLLAMA_HOST`,
+that host receives the passages used to answer questions. Cross-origin
+browser access is disabled by default.
 
 ## Troubleshooting
 
