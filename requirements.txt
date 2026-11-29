@@ -1,0 +1,13 @@
+# Direct dependencies pinned to the locally installed versions.
+fastapi==0.142.4
+uvicorn==0.54.0
+SQLAlchemy==2.1.4
+asyncpg==0.32.0
+pgvector==0.5.0
+pydantic==2.13.5
+sentence-transformers==6.1.0
+ollama==0.6.3
+pypdf==6.20.0
+python-multipart==0.0.32
+python-dotenv==1.2.4
+httpx==0.28.1

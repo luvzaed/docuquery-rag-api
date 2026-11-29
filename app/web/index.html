@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183b36"><title>DocuQuery · Document chat</title>
+  <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/workspace.css">
+  <script src="/assets/workspace.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H7l-4 3v-7a8 8 0 1 1 17-4Z"/></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="M3 4h4v16H3zM9 4h4v16H9zM15 5l4-1 4 15-4 1z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 12h12m-5-5 5 5-5 5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M14 11a5 5 0 1 0-2-4L3 16v5h5v-3h3v-3l3-3"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4c4-1 6 0 9 2 3-2 6-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2zM12 6v15"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 5H5v15h15v-5"/></symbol><symbol id="i-attach" viewBox="0 0 24 24"><path d="m8 13 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 13h8M8 17h6"/></symbol><symbol id="i-compare" viewBox="0 0 24 24"><path d="M5 5h14m-4-4 4 4-4 4M19 18H5m4-4-4 4 4 4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0zm-2 5 7 7"/></symbol><symbol id="i-summary" viewBox="0 0 24 24"><path d="M4 5h16M4 10h11M4 15h14M4 20h8"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol><symbol id="i-fold" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></symbol></defs></svg>
+<a class="skip" href="#main">Skip to workspace</a>
+<div class="shell">
+  <aside id="rail" class="rail" aria-label="Workspace navigation">
+    <div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>DocuQuery<button class="iconbtn mobile-only" id="close-menu" aria-label="Close navigation"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <button class="new-chat" id="new-chat"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> New chat</button>
+    <nav aria-label="Views">
+      <h2>Workspace</h2>
+      <button id="nav-chat" class="nav-item active" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Document chat</button>
+      <button id="nav-library" class="nav-item"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg> Source library</button>
+    </nav>
+    <section class="recent"><h2>Recent chats</h2><div id="history"></div><p id="history-empty">Your conversations appear here.</p></section>
+    <a class="docs-link" href="/docs" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> API reference <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+  </aside>
+  <button id="scrim" hidden aria-label="Close navigation"></button>
+  <main id="main" tabindex="-1">
+    <header class="topbar"><div class="crumb"><button id="menu" class="iconbtn mobile-only" aria-label="Open navigation" aria-controls="rail" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button><span class="crumb-parent">Workspace</span><span class="slash">/</span><strong id="view-name">Document chat</strong></div>
+      <button id="connection" class="connection"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> <span>Connect</span></button>
+    </header>
+    <section id="chat-view" aria-label="Document chat">
+      <div class="scroll-area" id="chat-scroll">
+        <div class="inner welcome" id="welcome">
+          <div class="hero"><div class="hero-copy"><h1>Ask your<br><em>documents.</em></h1><p>Find answers in your files and follow each citation back to its source.</p></div>
+            <div class="art" aria-hidden="true"><div class="paper back"></div><div class="paper middle"></div><div class="paper front"><i class="bookmark"></i><span class="paper-rule"></span><span class="paper-lines"></span><span class="paper-rule short"></span></div></div>
+          </div>
+          <h2 class="suggest-title">Start with a question</h2>
+          <div class="suggestions">
+            <button class="suggest" data-prompt>
+              <span class="suggest-top"><svg class="icon" aria-hidden="true"><use href="#i-summary"/></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <strong>Summarize</strong><span>What are the main ideas in my documents?</span>
+            </button>
+            <button class="suggest" data-prompt>
+              <span class="suggest-top"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <strong>Find a detail</strong><span>Which deadlines do my documents mention?</span>
+            </button>
+            <button class="suggest" data-prompt>
+              <span class="suggest-top"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <strong>Compare</strong><span>Where do my documents agree or disagree?</span>
+            </button>
+          </div>
+        </div>
+        <div id="thread" class="inner thread" hidden></div>
+      </div>
+      <footer class="compose-area"><div class="inner"><div id="upload-info" class="notice" role="status" hidden></div>
+        <form id="ask-form" class="composer">
+          <label for="question" class="sr-only">Your question</label><textarea id="question" rows="2" maxlength="1000" placeholder="Ask a question about your documents…"></textarea>
+          <div class="composer-actions"><button type="button" class="attach" data-upload><svg class="icon" aria-hidden="true"><use href="#i-attach"/></svg> <span>Upload file</span></button><button type="submit" id="send" class="send" aria-label="Send question"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button></div>
+        </form>
+        <p class="fineprint"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg> Each question searches your library independently. <span class="keyboard">Enter to send <span>·</span> Shift+Enter for a new line</span></p>
+      </div></footer>
+    </section>
+    <section id="library-view" hidden aria-label="Source library"><div class="inner library-content"><div class="library-head"><div><h1>Source <em>library.</em></h1><p>Browse the excerpts available to your chats.</p></div><button class="primary" data-upload><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> Upload file</button></div>
+      <p id="library-status" role="status"></p><div id="library-list"></div><button id="more" class="secondary" hidden>Load more</button></div></section>
+  </main>
+</div>
+<dialog id="access" aria-labelledby="dialog-title" aria-describedby="dialog-copy"><form id="key-form"><div class="dialog-top"><span class="dialog-mark"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span><button class="iconbtn" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <h2 id="dialog-title">Connect to DocuQuery</h2><p id="dialog-copy">Enter the API key from your project’s .env file. It stays in this tab until you reload or disconnect.</p>
+  <div id="key-fields"><label for="key">API key</label><input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="Paste your API key"></div>
+  <p id="key-error" class="err" role="alert"></p><button id="key-submit" class="primary" type="submit">Connect</button></form></dialog>
+<input type="file" id="file-input" accept=".pdf,.txt,.md" hidden>
+<div id="announce" class="sr-only" role="status" aria-live="polite"></div>
+</body></html>
