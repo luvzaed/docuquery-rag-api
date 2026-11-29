@@ -1,24 +1,32 @@
 # DocuQuery RAG API
 
-A Python backend for uploading documents, searching their contents semantically,
-and asking a local language model questions using retrieved excerpts.
+Upload a PDF, text, or Markdown file and ask questions about it in a browser.
+DocuQuery streams answers from a local Ollama model. Expand a citation to read
+the exact passage the model referenced, or use the search API to retrieve
+excerpts directly.
 
-Built with FastAPI, async SQLAlchemy, PostgreSQL + pgvector, sentence-transformers
-(all-MiniLM-L6-v2, 384 dimensions), pypdf, and Ollama (llama3.2 by default).
+## How it works
 
-This is a **single-user API** protected by an API key. All authorized requests
-share one document collection. It does not implement separate user accounts or
-per-user document ownership.
+- **Upload.** FastAPI extracts text and splits it into overlapping chunks. Sentence Transformers embeds each chunk with `all-MiniLM-L6-v2`. PostgreSQL stores the text alongside its 384-dimensional vector using pgvector.
+- **Ask.** The API embeds the question, retrieves the closest chunks by cosine distance, and sends those passages to Ollama. The client can request one JSON response or stream the answer as server-sent events.
+
+DocuQuery uses async SQLAlchemy for database access and pypdf for PDF parsing.
+It is a single-user application. Anyone with the API key can access the same
+document collection.
 
 ## Run on Windows (PowerShell)
 
-Run commands from the project directory. Virtual-environment activation is optional:
-the commands below use its Python executable directly.
+Tested on Windows with Python 3.14.3. You will also need Git, PostgreSQL with
+the pgvector extension, and Ollama.
+
+```powershell
+git clone https://github.com/luvzaed/docuquery-rag-api.git
+cd docuquery-rag-api
+```
 
 ### 1. Install Python dependencies
 
-Python 3.11+ is recommended; the existing local environment uses Python 3.14.
-If you already have the project's venv, skip the first command.
+Run these commands from the project directory. They use the virtual environment directly.
 
 ```powershell
 python -m venv venv
@@ -104,6 +112,41 @@ and ask a question using POST /rag/:
 Stop the server with Ctrl+C. The --reload option is for development.
 
 On Linux/macOS, use `venv/bin/python` and forward slashes in script paths.
+
+## Try the API from PowerShell
+
+For a small demo, save the following sentence in `release-notes.txt` and
+upload it through the chat page.
+
+> The Atlas team must finish database migration testing by December 8.
+
+With the API running, open a second PowerShell terminal in the project directory.
+This example reads the key from your local configuration, sends the question to
+`POST /rag/`, and prints the JSON response.
+
+```powershell
+$apiKey = .\venv\Scripts\python.exe -c "from app.core.config import API_KEY; print(API_KEY, end='')"
+$payload = @{ query = 'When is Atlas migration testing due?'; limit = 1 } | ConvertTo-Json -Compress
+$payload | curl.exe --silent --show-error --header "X-API-Key: $apiKey" --header "Content-Type: application/json" --data-binary "@-" http://127.0.0.1:8000/rag/
+```
+
+Example response. The wording, chunk ID, and similarity score can vary.
+
+```json
+{
+  "question": "When is Atlas migration testing due?",
+  "answer": "Database migration testing is due by December 8 [chunk:1].",
+  "sources": ["release-notes.txt"],
+  "citations": [
+    {
+      "id": 1,
+      "title": "release-notes.txt (part 1)",
+      "content": "The Atlas team must finish database migration testing by December 8.",
+      "similarity_score": 0.84
+    }
+  ]
+}
+```
 
 ## API endpoints
 
